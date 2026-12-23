@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { Alert, Button, Card, Checkbox, EmptyState, Spinner } from '../components/ui';
+import { isTouch } from '../lib/device.js';
 import { entryDate } from '../lib/history.js';
 import { Link } from '../lib/router.jsx';
 
@@ -7,6 +8,7 @@ const dateFmt = new Intl.DateTimeFormat('es', { dateStyle: 'long' });
 
 export function UploadScreen({ loading, error, remember, onRememberChange, onFile, history, onOpenEntry, onClearHistory, onOpenGuide }) {
   const inputRef = useRef(null);
+  const [touch] = useState(isTouch);
   const [dragging, setDragging] = useState(false);
   const [confirmClear, setConfirmClear] = useState(false);
 
@@ -21,10 +23,10 @@ export function UploadScreen({ loading, error, remember, onRememberChange, onFil
         <div className="hero__text">
           <h1 className="hero__title">¿Quién no te sigue de vuelta?</h1>
           <p className="hero__lead">
-            Suelta el .zip que te envía Instagram y verás, en segundos, quién no te devuelve el follow, quién te sigue sin que lo sigas y qué
-            solicitudes siguen sin respuesta.
+            Con el .zip que te da Instagram verás quién no te devuelve el follow, quién te sigue sin que lo sigas y qué solicitudes siguen sin
+            respuesta.
           </p>
-          <Alert tone="success">Nada sale de este dispositivo: el archivo se lee en tu navegador y no se sube a ningún servidor.</Alert>
+          <Alert tone="success">El archivo se lee en tu navegador y no se sube a ningún servidor.</Alert>
         </div>
 
         <div className="hero__drop">
@@ -50,10 +52,13 @@ export function UploadScreen({ loading, error, remember, onRememberChange, onFil
                 <Spinner /> Leyendo tu archivo…
               </p>
             ) : (
-              <p className="dropzone__title">{dragging ? 'Suéltalo para analizarlo' : 'Arrastra aquí tu .zip'}</p>
+              !touch && <p className="dropzone__title">{dragging ? 'Suéltalo para analizarlo' : 'Arrastra aquí tu .zip'}</p>
             )}
             <Button variant="primary" icon="upload" onClick={() => inputRef.current?.click()} disabled={loading}>
               Elegir archivo .zip
+            </Button>
+            <Button variant="ghost" className="dropzone__help" onClick={onOpenGuide} disabled={loading}>
+              ¿Aún no lo tienes? Mira cómo pedirlo
             </Button>
             <input
               ref={inputRef}

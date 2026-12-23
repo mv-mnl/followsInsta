@@ -74,6 +74,12 @@ export function ResultsScreen({ result, onSave, onBack }) {
   const cardRef = useRef(null);
   const [justSaved, setJustSaved] = useState(false);
 
+  function goToTabs() {
+    const list = cardRef.current.querySelector('[role="tablist"]');
+    list.scrollIntoView();
+    list.querySelector('[aria-selected="true"]').focus({ preventScroll: true });
+  }
+
   // En móvil la lista puede quedar bajo el borde de la pantalla: se suben las pestañas para que se vea el cambio.
   function select(id) {
     setSelected(id);
@@ -178,6 +184,7 @@ export function ResultsScreen({ result, onSave, onBack }) {
               opened={opened}
               onOpened={markOpened}
               onReset={resetOpened}
+              onGoToTabs={goToTabs}
             />
           </Tabs>
         </Card>

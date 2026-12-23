@@ -5,7 +5,7 @@
   gap: var(--space-7);
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: var(--space-6) var(--space-4) var(--space-7);
+  padding: var(--space-5) var(--space-4) var(--space-7);
 }
 @media (min-width: 768px) {
   .page {
@@ -45,11 +45,16 @@
 .hero__text {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: var(--space-4);
+}
+@media (min-width: 768px) {
+  .hero__text {
+    gap: var(--space-5);
+  }
 }
 
 .hero__title {
-  font-size: var(--font-size-3xl);
+  font-size: var(--font-size-2xl);
 }
 @media (min-width: 768px) {
   .hero__title {
@@ -59,7 +64,11 @@
 
 .hero__lead {
   color: var(--color-text-muted);
-  font-size: var(--font-size-lg);
+}
+@media (min-width: 768px) {
+  .hero__lead {
+    font-size: var(--font-size-lg);
+  }
 }
 
 .hero__drop {
@@ -132,6 +141,11 @@
   font-weight: var(--font-weight-display);
   font-stretch: var(--font-stretch-display);
   line-height: var(--line-height-tight);
+}
+/* Alineado con el texto de la zona, no con el relleno del botón */
+.dropzone__help {
+  margin: 0 calc(-1 * var(--space-4));
+  text-align: left;
 }
 .dropzone__status {
   display: inline-flex;
@@ -450,10 +464,28 @@
 .list__description {
   color: var(--color-text-muted);
 }
+/* Móvil: la barra no genera caja, así el buscador queda fijo mientras dure toda la lista */
 .list__toolbar {
+  display: contents;
+}
+.list__search {
+  position: sticky;
+  z-index: 1;
+  top: 0;
   display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-2);
+  margin: calc(-1 * var(--space-2)) 0;
+  padding: var(--space-2) 0;
+  background: var(--color-surface);
+}
+.list__search .field {
+  flex: 1;
+  min-width: 0;
+}
+/* Que el buscador fijo no tape los resultados ni el enlace con foco */
+.list__results,
+.user-list__link {
+  scroll-margin-top: calc(var(--control-height) + var(--space-5));
 }
 .list__actions {
   display: flex;
@@ -473,13 +505,20 @@
     flex: none;
   }
   .list__toolbar {
-    flex-direction: row;
+    display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: var(--space-3);
   }
-  .list__toolbar .field {
+  .list__search {
+    position: static;
     flex: 1;
     max-width: var(--search-width);
+    margin: 0;
+    padding: 0;
+  }
+  .list__top {
+    display: none;
   }
 }
 

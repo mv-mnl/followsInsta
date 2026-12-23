@@ -6,6 +6,7 @@ const ICONS = {
   lock: 'M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z',
   check: 'M5 12.5l4.5 4.5L19 7.5',
   back: 'M15 5l-7 7 7 7',
+  up: 'M5 15l7-7 7 7',
   copy: 'M9 9h11v11H9zM5 15H4V4h11v1',
   download: 'M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14',
   upload: 'M12 20V9m0 0l-4.5 4.5M12 9l4.5 4.5M5 4h14',
