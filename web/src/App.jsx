@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { UploadScreen } from './features/UploadScreen.jsx';
 import { ResultsScreen } from './features/ResultsScreen.jsx';
+import { GuideScreen } from './features/GuideScreen.jsx';
 import { ReportError } from './lib/parser.js';
 import { collectLists, deriveReport } from './lib/report.js';
 import { readExportZip } from './lib/zip.js';
@@ -12,6 +13,12 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [result, setResult] = useState(null);
+  const [showGuide, setShowGuide] = useState(false);
+
+  // Cada cambio de pantalla empieza arriba.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [result, showGuide]);
 
   async function handleFile(file) {
     setLoading(true);
@@ -62,6 +69,8 @@ export default function App() {
     <main className="page">
       {result ? (
         <ResultsScreen key={result.key} result={result} onBack={() => setResult(null)} />
+      ) : showGuide ? (
+        <GuideScreen onBack={() => setShowGuide(false)} />
       ) : (
         <UploadScreen
           loading={loading}
@@ -72,6 +81,7 @@ export default function App() {
           history={history}
           onOpenEntry={openEntry}
           onClearHistory={() => setHistory(clearHistory())}
+          onOpenGuide={() => setShowGuide(true)}
         />
       )}
       <footer className="footer">Herramienta independiente, sin relación con Instagram ni Meta.</footer>

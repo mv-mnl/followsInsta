@@ -160,6 +160,9 @@
     gap: var(--space-6);
   }
 }
+.steps > div {
+  display: flex;
+}
 .steps__item {
   display: flex;
   flex-direction: column;
@@ -178,6 +181,90 @@
 }
 .steps__text {
   color: var(--color-text-muted);
+}
+
+/* ---------- Guía con capturas (secuencia real: numerada) ---------- */
+.guide-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.guide-head__title {
+  font-size: var(--font-size-3xl);
+}
+@media (min-width: 768px) {
+  .guide-head__title {
+    font-size: var(--font-size-display);
+  }
+}
+.guide-head__title:focus {
+  outline: none;
+}
+.guide-head__lead {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lg);
+}
+
+.guide {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+  padding: 0;
+  list-style: none;
+  counter-reset: guide;
+}
+.guide__step {
+  display: grid;
+  gap: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: var(--border-width-strong) solid var(--color-text);
+  counter-increment: guide;
+}
+@media (min-width: 768px) {
+  .guide__step {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+}
+.guide__step--important {
+  border-top-color: var(--color-warning);
+}
+.guide__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.guide__text::before {
+  content: counter(guide);
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-display);
+  font-stretch: var(--font-stretch-display);
+  line-height: var(--line-height-tight);
+}
+.guide__title {
+  font-size: var(--font-size-xl);
+}
+.guide__shots {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.guide__zoom {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  border-radius: var(--radius-lg);
+  cursor: zoom-in;
+}
+.guide__shot {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-muted);
 }
 
 /* ---------- Historial ---------- */

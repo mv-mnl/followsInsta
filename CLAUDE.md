@@ -19,6 +19,8 @@ Analiza el export de "Descargar tu información" de Instagram (seguidores/seguid
 - Comandos (en `web/`): `npm test` (vitest, lógica en `src/lib/`), `npm run build`. Servidor: `cd server && uv venv && uv pip install -r requirements.txt && .venv/bin/uvicorn main:app` (necesita `web/dist`).
 - Requisito de privacidad: el zip y los resultados nunca salen del navegador. No añadas endpoints que reciban datos, ni analytics, fuentes o CDNs externos. El historial va solo en `localStorage` (`src/lib/history.js`).
 - `server/main.py` envía una CSP con `connect-src 'none'` y `style-src 'self'`: no uses `fetch`, atributos `style=` ni scripts inline (el navegador los bloquea en producción, aunque en `npm run dev` funcionen).
+- Guía con capturas: `src/features/GuideScreen.jsx` usa las imágenes de `public/guia/`, generadas con `web/scripts/preparar_guia.py` desde capturas originales (p. ej. `vistasInstagram/`) que contienen datos personales: nunca las commitees ni las copies a `public/`. Toda captura nueva se recorta y se tapa con bloques sólidos (no desenfoque) antes de usarla.
+- Escribe los `useEffect` con llaves (`useEffect(() => { ... }, [])`): en Chrome reciente `window.scrollTo()` devuelve una promesa y, si el efecto la devuelve, React falla al desmontar.
 - El parser web (`src/lib/parser.js`) ya incluye las mejoras de `MEJORAS.md` (todos los `followers_*`, JSON, normalización); la CLI aún no.
 
 ## Cuidado

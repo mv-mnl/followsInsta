@@ -4,7 +4,7 @@ import { entryDate } from '../lib/history.js';
 
 const dateFmt = new Intl.DateTimeFormat('es', { dateStyle: 'long' });
 
-export function UploadScreen({ loading, error, remember, onRememberChange, onFile, history, onOpenEntry, onClearHistory }) {
+export function UploadScreen({ loading, error, remember, onRememberChange, onFile, history, onOpenEntry, onClearHistory, onOpenGuide }) {
   const inputRef = useRef(null);
   const [dragging, setDragging] = useState(false);
   const [confirmClear, setConfirmClear] = useState(false);
@@ -89,15 +89,20 @@ export function UploadScreen({ loading, error, remember, onRememberChange, onFil
         </h2>
         <ol className="steps__list">
           <li className="steps__item">
-            <span className="steps__text">En la app, abre Tu actividad y entra en Descargar tu información.</span>
+            <span className="steps__text">En instagram.com ve a Configuración, Cuenta de Meta, Tu información y permisos y Exportar tu información.</span>
           </li>
           <li className="steps__item">
-            <span className="steps__text">Marca al menos Seguidores y seguidos, en HTML o JSON. Sin fotos, el archivo pesa mucho menos.</span>
+            <span className="steps__text">
+              Exporta tu perfil de Instagram al dispositivo con el intervalo Desde el principio. Si no, pueden faltar seguidores antiguos.
+            </span>
           </li>
           <li className="steps__item">
-            <span className="steps__text">Cuando te llegue el aviso, descarga el .zip y súbelo aquí tal cual, sin descomprimirlo.</span>
+            <span className="steps__text">Cuando Instagram te avise, descarga el .zip y súbelo aquí tal cual, sin descomprimirlo.</span>
           </li>
         </ol>
+        <div>
+          <Button onClick={onOpenGuide}>Ver la guía con capturas</Button>
+        </div>
       </section>
 
       <Card className="history" aria-labelledby="history-title">

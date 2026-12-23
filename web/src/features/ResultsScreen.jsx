@@ -72,7 +72,9 @@ export function ResultsScreen({ result, onBack }) {
   const tab = tabs.find((t) => t.id === selected) ?? tabs[0];
   const headingRef = useRef(null);
 
-  useEffect(() => headingRef.current?.focus(), []);
+  useEffect(() => {
+    headingRef.current?.focus();
+  }, []);
 
   return (
     <div className="screen">

@@ -18,10 +18,11 @@ Este conjunto de scripts permite analizar tus conexiones de Instagram para ident
 
 1.  **Clona o descarga este repositorio**.
 
-2.  **Descarga tu información de Instagram**:
-    *   Ve a **Tu actividad** > **Descargar tu información**.
-    *   Solicita una descarga en formato **HTML**.
-    *   Cuando la descarga esté lista, descomprime el archivo ZIP.
+2.  **Descarga tu información de Instagram** (guía con capturas en [Cómo descargar tu información](#cómo-descargar-tu-información-de-instagram)):
+    *   En instagram.com: **Más** > **Configuración** > **Cuenta de Meta** > **Tu información y permisos** > **Exportar tu información** > **Crear exportación**.
+    *   Elige tu perfil de Instagram y **Exportar al dispositivo**.
+    *   En **Intervalo de fechas** elige **Desde el principio** (viene marcado *Último año* y pueden faltar seguidores antiguos).
+    *   Formato **HTML**. Cuando la descarga esté lista, descomprime el archivo ZIP.
 
 3.  **Coloca los archivos**:
     *   Busca la carpeta `connections` dentro de los archivos descomprimidos.
@@ -89,6 +90,28 @@ bash rm.sh
 ```
 
 *(Igualmente, si es necesario, dale permisos antes: `chmod +x rm.sh`)*
+
+## Cómo descargar tu información de Instagram
+
+Capturas de instagram.com en una computadora, con los datos personales tapados. La versión web muestra esta misma guía en **Ver la guía con capturas**.
+
+1. Pulsa **Más** (abajo a la izquierda) y luego **Configuración**, y entra en **Cuenta de Meta**.
+2. En **Tu información y permisos**, pulsa **Exportar tu información** y después **Crear exportación**.
+
+   <img src="web/public/guia/03-exportar-tu-informacion.webp" alt="Cuenta de Meta con Exportar tu información resaltado" width="500">
+
+3. Elige tu perfil de **Instagram** y **Exportar al dispositivo**.
+4. **Importante:** en **Intervalo de fechas** marca **Desde el principio**. Con *Último año* (la opción por defecto) el export puede dejar fuera a quien te sigue desde hace tiempo, y aparecería como que no te sigue de vuelta.
+
+   <img src="web/public/guia/07-desde-el-principio.webp" alt="Intervalo de fechas con Desde el principio marcado" width="300">
+
+5. Revisa y pulsa **Iniciar exportación**. Consejo: en **Personalizar información** deja solo **Seguidores y seguidos** y el archivo pesará menos de 1 MB en vez de cientos.
+
+   <img src="web/public/guia/08-confirmar-exportacion.webp" alt="Confirma la exportación con Desde el principio e Iniciar exportación resaltados" width="300">
+
+6. Espera el aviso de Instagram (de minutos a horas) y descarga el `.zip` desde **Exportar tu información**. Tienes 4 días.
+
+Para regenerar las capturas si Instagram cambia su interfaz: `python3 -I web/scripts/preparar_guia.py <carpeta-de-capturas> web/public/guia` (ajusta las coordenadas del script). Las capturas originales tienen datos personales: no las subas al repositorio.
 
 ## Versión web
 
