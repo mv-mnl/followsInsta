@@ -76,6 +76,10 @@ export function UserList({ title, description, fileName, users, emptyTitle, empt
                 hideLabel
                 type="search"
                 placeholder="Buscar usuario"
+                autoCapitalize="none"
+                autoCorrect="off"
+                autoComplete="off"
+                spellCheck={false}
                 value={query}
                 onChange={(e) => search(e.target.value)}
               />

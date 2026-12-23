@@ -1,13 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Alert, Button, Card, Tabs } from '../components/ui';
+import { longDate, shortDate } from '../lib/dates.js';
 import { BalanceChart } from './BalanceChart.jsx';
 import { UserList } from './UserList.jsx';
 
-const dateFmt = new Intl.DateTimeFormat('es', { dateStyle: 'long' });
-const shortDate = new Intl.DateTimeFormat('es', { day: 'numeric', month: 'long' });
-
-function buildTabs(r, previousDate) {
-  const since = previousDate ? shortDate.format(new Date(previousDate)) : '';
+function buildTabs(r, since) {
   const tabs = [
     {
       id: 'notFollowingBack', size: 'lg', tone: 'following', label: 'No te siguen de vuelta', file: 'sigo_no_me_siguen', users: r.notFollowingBack,
@@ -67,7 +64,8 @@ function comparisonText(r) {
 
 export function ResultsScreen({ result, onSave, onBack }) {
   const { report, exportedAt, previousDate, warnings, saveFailed, saved } = result;
-  const tabs = buildTabs(report, previousDate);
+  const since = previousDate ? shortDate(previousDate, [exportedAt]) : '';
+  const tabs = buildTabs(report, since);
   const [selected, setSelected] = useState(tabs[0].id);
   const tab = tabs.find((t) => t.id === selected) ?? tabs[0];
   const headingRef = useRef(null);
@@ -116,7 +114,7 @@ export function ResultsScreen({ result, onSave, onBack }) {
         <h1 className="results-head__title" ref={headingRef} tabIndex={-1}>
           Tu balance de seguidores
         </h1>
-        <p className="results-head__date">{exportedAt ? `Según tu export del ${dateFmt.format(new Date(exportedAt))}` : 'Fecha del export desconocida'}</p>
+        <p className="results-head__date">{exportedAt ? `Según tu export del ${longDate(exportedAt, [previousDate])}` : 'Fecha del export desconocida'}</p>
       </header>
 
       {!saved && (
@@ -142,7 +140,7 @@ export function ResultsScreen({ result, onSave, onBack }) {
       {(previousDate || saveFailed || warnings.length > 0) && (
         <div className="notices">
           {previousDate && (
-            <Alert tone="info" title={`Desde tu export del ${shortDate.format(new Date(previousDate))}`}>
+            <Alert tone="info" title={`Desde tu export del ${since}`}>
               {comparisonText(report)}
             </Alert>
           )}

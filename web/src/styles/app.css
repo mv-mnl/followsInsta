@@ -287,14 +287,7 @@
   flex-direction: column;
   gap: var(--space-4);
 }
-.history__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-.history__confirm {
+.history__actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
@@ -613,6 +606,13 @@
 .hero__note {
   color: var(--color-text-muted);
   font-size: var(--font-size-sm);
+}
+/* Enlace en su propia línea para que se pueda tocar bien */
+.hero__note-link {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: var(--control-height);
 }
 .legal__meta {
   color: var(--color-text-muted);

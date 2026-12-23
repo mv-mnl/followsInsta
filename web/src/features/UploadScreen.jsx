@@ -1,10 +1,9 @@
 import { useRef, useState } from 'react';
 import { Alert, Button, Card, Checkbox, EmptyState, Spinner } from '../components/ui';
+import { longDate } from '../lib/dates.js';
 import { isTouch } from '../lib/device.js';
 import { entryDate } from '../lib/history.js';
 import { Link } from '../lib/router.jsx';
-
-const dateFmt = new Intl.DateTimeFormat('es', { dateStyle: 'long' });
 
 export function UploadScreen({ loading, error, remember, onRememberChange, onFile, history, onOpenEntry, onClearHistory, onOpenGuide }) {
   const inputRef = useRef(null);
@@ -87,7 +86,10 @@ export function UploadScreen({ loading, error, remember, onRememberChange, onFil
             label="Recordar este resultado para compararlo con el próximo"
           />
           <p className="hero__note">
-            Si la marcas, el resultado se guarda solo en este navegador. <Link to="/cookies">Qué se guarda y cómo borrarlo</Link>
+            Si la marcas, el resultado se guarda solo en este navegador.{' '}
+            <Link to="/cookies" className="hero__note-link">
+              Qué se guarda y cómo borrarlo
+            </Link>
           </p>
         </div>
       </section>
@@ -115,33 +117,9 @@ export function UploadScreen({ loading, error, remember, onRememberChange, onFil
       </section>
 
       <Card className="history" aria-labelledby="history-title">
-        <div className="history__head">
-          <h2 id="history-title" className="section-title">
-            Tus análisis anteriores
-          </h2>
-          {history.entries.length > 0 &&
-            (confirmClear ? (
-              <div className="history__confirm">
-                <Button
-                  variant="danger"
-                  icon="trash"
-                  onClick={() => {
-                    onClearHistory();
-                    setConfirmClear(false);
-                  }}
-                >
-                  Borrar los {history.entries.length}
-                </Button>
-                <Button variant="ghost" onClick={() => setConfirmClear(false)}>
-                  Cancelar
-                </Button>
-              </div>
-            ) : (
-              <Button variant="danger" icon="trash" onClick={() => setConfirmClear(true)} disabled={loading}>
-                Borrar historial
-              </Button>
-            ))}
-        </div>
+        <h2 id="history-title" className="section-title">
+          Tus análisis anteriores
+        </h2>
 
         {history.entries.length === 0 ? (
           <EmptyState title="Aún no hay análisis guardados">Marca la casilla de recordar antes de analizar, o guarda el resultado al verlo, y aparecerá aquí.</EmptyState>
@@ -150,21 +128,44 @@ export function UploadScreen({ loading, error, remember, onRememberChange, onFil
             {history.entries.map((entry, i) => (
               <li key={entry.id} className="history__item">
                 <div>
-                  <p className="history__date">Export del {dateFmt.format(new Date(entryDate(entry)))}</p>
+                  <p className="history__date">Export del {longDate(entryDate(entry), history.entries.filter((e) => e !== entry).map(entryDate))}</p>
                   <p className="history__meta">
                     {entry.lists.followers.length} seguidores, {entry.lists.following.length} seguidos
                   </p>
                 </div>
-                <Button variant="ghost" onClick={() => onOpenEntry(i)} disabled={loading}>
+                <Button onClick={() => onOpenEntry(i)} disabled={loading}>
                   Ver resultado
                 </Button>
               </li>
             ))}
           </ul>
         )}
-        <p className="history__note">
-          Se guarda solo en este navegador, con un identificador anónimo ({history.anonId.slice(0, 8)}).
-        </p>
+        <p className="history__note">Se guarda solo en este navegador.</p>
+        {history.entries.length > 0 && (
+          <div className="history__actions">
+            {confirmClear ? (
+              <>
+                <Button
+                  variant="danger"
+                  icon="trash"
+                  onClick={() => {
+                    onClearHistory();
+                    setConfirmClear(false);
+                  }}
+                >
+                  Sí, borrar {history.entries.length === 1 ? 'el análisis' : `los ${history.entries.length} análisis`}
+                </Button>
+                <Button variant="ghost" onClick={() => setConfirmClear(false)}>
+                  Cancelar
+                </Button>
+              </>
+            ) : (
+              <Button variant="danger" icon="trash" onClick={() => setConfirmClear(true)} disabled={loading}>
+                Borrar historial
+              </Button>
+            )}
+          </div>
+        )}
       </Card>
     </div>
   );
