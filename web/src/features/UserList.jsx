@@ -65,10 +65,10 @@ export function UserList({ title, description, fileName, users, emptyTitle, empt
                 Abrir perfiles
               </Button>
               <Button icon={copied === 'ok' ? 'check' : 'copy'} onClick={copy}>
-                {copied === 'ok' ? 'Lista copiada' : 'Copiar lista'}
+                {copied === 'ok' ? 'Copiada' : 'Copiar'}
               </Button>
               <Button icon="download" onClick={download}>
-                Descargar .txt
+                Descargar
               </Button>
             </div>
           </div>
@@ -77,7 +77,7 @@ export function UserList({ title, description, fileName, users, emptyTitle, empt
           </p>
           {copied === 'error' && (
             <Alert tone="error" title="No se pudo copiar la lista">
-              Tu navegador bloqueó el portapapeles. Usa Descargar .txt.
+              Tu navegador bloqueó el portapapeles. Usa Descargar para guardarla en un .txt.
             </Alert>
           )}
 

@@ -4,11 +4,13 @@ import { useEffect, useState } from 'react';
 export const LEGAL_PATHS = ['/privacidad', '/cookies', '/terminos'];
 
 function current() {
-  return { path: window.location.pathname, hash: window.location.hash };
+  return { path: window.location.pathname, hash: window.location.hash, screen: window.history.state?.screen ?? null };
 }
 
-export function navigate(to) {
-  window.history.pushState({ inApp: true }, '', to);
+// screen: pantalla de la portada sin URL propia ('guide' | 'result'). Va en el historial para que el
+// botón atrás del navegador vuelva a la portada en vez de salir del sitio.
+export function navigate(to, screen = null) {
+  window.history.pushState({ inApp: true, screen }, '', to);
   window.dispatchEvent(new PopStateEvent('popstate'));
 }
 

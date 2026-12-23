@@ -93,7 +93,7 @@ export function UploadScreen({ loading, error, remember, onRememberChange, onFil
         </h2>
         <ol className="steps__list">
           <li className="steps__item">
-            <span className="steps__text">En instagram.com ve a Configuración, Cuenta de Meta, Tu información y permisos y Exportar tu información.</span>
+            <span className="steps__text">En la app de Instagram o en instagram.com, abre la configuración y ve a Cuenta de Meta, Tu información y permisos y Exportar tu información.</span>
           </li>
           <li className="steps__item">
             <span className="steps__text">
@@ -139,7 +139,7 @@ export function UploadScreen({ loading, error, remember, onRememberChange, onFil
         </div>
 
         {history.entries.length === 0 ? (
-          <EmptyState title="Aún no hay análisis guardados">Analiza tu primer .zip con la casilla de recordar activada y aparecerá aquí.</EmptyState>
+          <EmptyState title="Aún no hay análisis guardados">Marca la casilla de recordar antes de analizar, o guarda el resultado al verlo, y aparecerá aquí.</EmptyState>
         ) : (
           <ul className="history__list">
             {history.entries.map((entry, i) => (

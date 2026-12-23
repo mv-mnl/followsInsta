@@ -12,6 +12,7 @@ const ICONS = {
   info: 'M12 11v6M12 7.5v.5M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0',
   alert: 'M12 9v4M12 16.5v.5M10.3 4.2L2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0',
   trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',
+  save: 'M6 4h12v17l-6-4.5L6 21z',
   external: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6',
 };
 
@@ -92,10 +93,17 @@ export function EmptyState({ title, children }) {
 }
 
 // Pestañas accesibles (patrón WAI-ARIA): flechas, Inicio y Fin mueven el foco.
-// Cada pestaña admite size 'lg' y tone ('following' | 'mutual' | 'followers'); breakBefore la pasa a otra fila.
+// Cada pestaña admite size 'lg' y tone ('following' | 'mutual' | 'followers'); breakBefore empieza otra fila.
+// En móvil, la fila de pestañas pequeñas se desliza en horizontal.
 export function Tabs({ label, tabs, selected, onSelect, children }) {
   const baseId = useId();
   const refs = useRef({});
+
+  const rows = [];
+  for (const tab of tabs) {
+    if (!rows.length || tab.breakBefore) rows.push([]);
+    rows.at(-1).push(tab);
+  }
 
   function onKeyDown(event) {
     // Partir de la pestaña con foco (puede no ser la seleccionada).
@@ -112,37 +120,36 @@ export function Tabs({ label, tabs, selected, onSelect, children }) {
   return (
     <div className="tabs">
       <div role="tablist" aria-label={label} className="tabs__list" onKeyDown={onKeyDown}>
-        {tabs.map((tab) => {
-          const active = tab.id === selected;
-          const classes = ['tabs__tab', tab.size === 'lg' && 'tabs__tab--lg', tab.tone && `tabs__tab--${tab.tone}`].filter(Boolean).join(' ');
-          return [
-            tab.breakBefore && <span key={`${tab.id}-break`} className="tabs__break" role="presentation" />,
-            <button
-              key={tab.id}
-              ref={(el) => (refs.current[tab.id] = el)}
-              type="button"
-              role="tab"
-              id={`${baseId}-tab-${tab.id}`}
-              aria-selected={active}
-              aria-controls={`${baseId}-panel`}
-              tabIndex={active ? 0 : -1}
-              className={classes}
-              onClick={() => onSelect(tab.id)}
-            >
-              {tab.size === 'lg' ? (
-                <>
-                  <span className="tabs__count">{tab.count}</span>
+        {rows.map((row) => (
+          <div key={row[0].id} role="presentation" className={`tabs__row${row[0].size === 'lg' ? ' tabs__row--lg' : ''}`}>
+            {row.map((tab) => {
+              const active = tab.id === selected;
+              const lg = tab.size === 'lg';
+              const classes = ['tabs__tab', lg && 'tabs__tab--lg', tab.tone && `tabs__tab--${tab.tone}`].filter(Boolean).join(' ');
+              const count = tab.count != null && <span className="tabs__count">{tab.count}</span>;
+              return (
+                <button
+                  key={tab.id}
+                  ref={(el) => {
+                    refs.current[tab.id] = el;
+                  }}
+                  type="button"
+                  role="tab"
+                  id={`${baseId}-tab-${tab.id}`}
+                  aria-selected={active}
+                  aria-controls={`${baseId}-panel`}
+                  tabIndex={active ? 0 : -1}
+                  className={classes}
+                  onClick={() => onSelect(tab.id)}
+                >
+                  {lg && count}
                   <span className="tabs__label">{tab.label}</span>
-                </>
-              ) : (
-                <>
-                  <span className="tabs__label">{tab.label}</span>
-                  {tab.count != null && <span className="tabs__count">{tab.count}</span>}
-                </>
-              )}
-            </button>,
-          ];
-        })}
+                  {!lg && count}
+                </button>
+              );
+            })}
+          </div>
+        ))}
       </div>
       <div role="tabpanel" id={`${baseId}-panel`} aria-labelledby={`${baseId}-tab-${selected}`} tabIndex={0} className="tabs__panel">
         {children}

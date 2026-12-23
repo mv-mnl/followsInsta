@@ -318,7 +318,7 @@
   gap: var(--space-2);
 }
 .results-head__title {
-  font-size: var(--font-size-3xl);
+  font-size: var(--font-size-2xl);
 }
 @media (min-width: 768px) {
   .results-head__title {
@@ -330,6 +330,17 @@
 }
 .results-head__date {
   color: var(--color-text-muted);
+}
+
+.save {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+.save__hint {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
 }
 
 .notices {
@@ -449,7 +460,18 @@
   flex-wrap: wrap;
   gap: var(--space-2);
 }
+/* Móvil: la acción principal ocupa una fila y las otras dos comparten la siguiente */
+.list__actions .btn {
+  flex: 1 1 auto;
+}
+.list__actions .btn:first-child {
+  flex-basis: 100%;
+}
 @media (min-width: 768px) {
+  .list__actions .btn,
+  .list__actions .btn:first-child {
+    flex: none;
+  }
   .list__toolbar {
     flex-direction: row;
     align-items: center;

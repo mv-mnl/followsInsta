@@ -65,12 +65,25 @@ function comparisonText(r) {
   return `${g}, y ${lost === 1 ? '1 cuenta dejó' : `${lost} cuentas dejaron`} de seguirte.`;
 }
 
-export function ResultsScreen({ result, onBack }) {
-  const { report, exportedAt, previousDate, warnings, saveFailed } = result;
+export function ResultsScreen({ result, onSave, onBack }) {
+  const { report, exportedAt, previousDate, warnings, saveFailed, saved } = result;
   const tabs = buildTabs(report, previousDate);
   const [selected, setSelected] = useState(tabs[0].id);
   const tab = tabs.find((t) => t.id === selected) ?? tabs[0];
   const headingRef = useRef(null);
+  const cardRef = useRef(null);
+  const [justSaved, setJustSaved] = useState(false);
+
+  // En móvil la lista puede quedar bajo el borde de la pantalla: se suben las pestañas para que se vea el cambio.
+  function select(id) {
+    setSelected(id);
+    if (!window.matchMedia('(max-width: 767px)').matches) return;
+    const panel = cardRef.current?.querySelector('[role="tabpanel"]');
+    if (panel && panel.getBoundingClientRect().top > window.innerHeight / 2) {
+      cardRef.current.querySelector('[role="tablist"]').scrollIntoView();
+    }
+  }
+
   // Perfiles abiertos en esta sesión (compartido entre listas; no se guarda).
   const [opened, setOpened] = useState(() => new Set());
   const markOpened = (users) => setOpened((prev) => new Set([...prev, ...users]));
@@ -100,6 +113,26 @@ export function ResultsScreen({ result, onBack }) {
         <p className="results-head__date">{exportedAt ? `Según tu export del ${dateFmt.format(new Date(exportedAt))}` : 'Fecha del export desconocida'}</p>
       </header>
 
+      {!saved && (
+        <div className="save">
+          <Button
+            icon="save"
+            onClick={() => {
+              onSave();
+              setJustSaved(true);
+            }}
+          >
+            Guardar este resultado
+          </Button>
+          <p className="save__hint">Se queda solo en este navegador, para compararlo con tu próximo export.</p>
+        </div>
+      )}
+      {saved && justSaved && (
+        <Alert tone="success" icon="check">
+          Guardado en este navegador. Lo verás en Tus análisis anteriores.
+        </Alert>
+      )}
+
       {(previousDate || saveFailed || warnings.length > 0) && (
         <div className="notices">
           {previousDate && (
@@ -120,33 +153,35 @@ export function ResultsScreen({ result, onBack }) {
         </div>
       )}
 
-      <Card className="balance" aria-label="Balance">
-        <BalanceChart
-          notFollowingBack={report.notFollowingBack.length}
-          mutuals={report.mutuals.length}
-          fans={report.fans.length}
-          selected={tab.id}
-          onSelect={setSelected}
-        />
-        <Tabs
-          label="Listas"
-          tabs={tabs.map((t) => ({ id: t.id, label: t.label, count: t.users.length, size: t.size, tone: t.tone, breakBefore: t.breakBefore }))}
-          selected={tab.id}
-          onSelect={setSelected}
-        >
-          <UserList
-            title={tab.label}
-            description={tab.description}
-            fileName={tab.file}
-            users={tab.users}
-            emptyTitle={tab.emptyTitle}
-            emptyText={tab.emptyText}
-            opened={opened}
-            onOpened={markOpened}
-            onReset={resetOpened}
+      <div ref={cardRef}>
+        <Card className="balance" aria-label="Balance">
+          <BalanceChart
+            notFollowingBack={report.notFollowingBack.length}
+            mutuals={report.mutuals.length}
+            fans={report.fans.length}
+            selected={tab.id}
+            onSelect={select}
           />
-        </Tabs>
-      </Card>
+          <Tabs
+            label="Listas"
+            tabs={tabs.map((t) => ({ id: t.id, label: t.label, count: t.users.length, size: t.size, tone: t.tone, breakBefore: t.breakBefore }))}
+            selected={tab.id}
+            onSelect={select}
+          >
+            <UserList
+              title={tab.label}
+              description={tab.description}
+              fileName={tab.file}
+              users={tab.users}
+              emptyTitle={tab.emptyTitle}
+              emptyText={tab.emptyText}
+              opened={opened}
+              onOpened={markOpened}
+              onReset={resetOpened}
+            />
+          </Tabs>
+        </Card>
+      </div>
     </div>
   );
 }

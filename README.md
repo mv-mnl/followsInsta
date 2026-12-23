@@ -18,11 +18,11 @@ Desarrollo: `cd web && npm run dev` (recarga en caliente) y `npm test` para los 
 
 ## Privacidad y textos legales
 
-La web tiene política de privacidad, página de cookies y términos en `/privacidad`, `/cookies` y `/terminos` (fuente: `web/src/legal/documents.jsx`). No usa cookies; el historial solo se guarda en el navegador si el usuario marca «Recordar», y el servidor no registra las visitas. Antes de publicar, rellena los `[COMPLETAR: …]` y haz que los revise un abogado.
+La web tiene política de privacidad, página de cookies y términos en `/privacidad`, `/cookies` y `/terminos` (fuente: `web/src/legal/documents.jsx`). No usa cookies; el historial solo se guarda en el navegador si el usuario marca «Recordar» o pulsa «Guardar este resultado», y el servidor no registra las visitas. Antes de publicar, rellena los `[COMPLETAR: …]` y haz que los revise un abogado.
 
 ## Cómo descargar tu información de Instagram
 
-Capturas de instagram.com en una computadora, con los datos personales tapados. La web muestra esta misma guía en **Ver la guía con capturas**.
+Capturas de instagram.com en una computadora, con los datos personales tapados. La web muestra esta misma guía en **Ver la guía con capturas**, con otra versión para hacerlo desde la app móvil.
 
 1. Pulsa **Más** (abajo a la izquierda) y luego **Configuración**, y entra en **Cuenta de Meta**.
 2. En **Tu información y permisos**, pulsa **Exportar tu información** y después **Crear exportación**.

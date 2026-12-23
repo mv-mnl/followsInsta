@@ -4,7 +4,7 @@ import { ResultsScreen } from './features/ResultsScreen.jsx';
 import { GuideScreen } from './features/GuideScreen.jsx';
 import { LegalScreen } from './features/LegalScreen.jsx';
 import { DOCUMENTS, FOOTER_LINKS } from './legal/documents.jsx';
-import { Link, useLocation } from './lib/router.jsx';
+import { Link, goBack, navigate, useLocation } from './lib/router.jsx';
 import { ReportError } from './lib/parser.js';
 import { collectLists, deriveReport } from './lib/report.js';
 import { readExportZip } from './lib/zip.js';
@@ -17,14 +17,13 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [result, setResult] = useState(null);
-  const [showGuide, setShowGuide] = useState(false);
-  const { path, hash } = useLocation();
+  const { path, hash, screen } = useLocation();
   const doc = DOCUMENTS[path];
 
   // Cada cambio de pantalla empieza arriba (salvo enlaces a una sección: los resuelve LegalScreen).
   useEffect(() => {
     if (!hash) window.scrollTo(0, 0);
-  }, [result, showGuide, path, hash]);
+  }, [result?.key, screen, path, hash]);
 
   async function handleFile(file) {
     setLoading(true);
@@ -40,12 +39,15 @@ export default function App() {
       }
       setResult({
         report: deriveReport(lists, previous?.lists),
+        lists,
+        saved: remember && !saveFailed,
         key: Date.now(),
         exportedAt,
         previousDate: previous ? entryDate(previous) : null,
         warnings,
         saveFailed,
       });
+      navigate('/', 'result');
     } catch (e) {
       if (e instanceof ReportError) {
         setError(e.message);
@@ -63,22 +65,37 @@ export default function App() {
     const previous = history.entries[index + 1] ?? null;
     setResult({
       report: deriveReport(entry.lists, previous?.lists),
+      lists: entry.lists,
+      saved: true,
       key: entry.id,
       exportedAt: entryDate(entry),
       previousDate: previous ? entryDate(previous) : null,
       warnings: [],
       saveFailed: false,
     });
+    navigate('/', 'result');
+  }
+
+  // Guardar desde los resultados: pulsar el botón es el consentimiento, igual que marcar la casilla.
+  function saveResult() {
+    const next = addEntry(result.lists, result.exportedAt);
+    if (next) setHistory(next);
+    setResult({ ...result, saved: Boolean(next), saveFailed: !next });
+  }
+
+  function handleClearHistory() {
+    setHistory(clearHistory());
+    setResult((r) => r && { ...r, saved: false });
   }
 
   return (
     <main className="page">
       {doc ? (
-        <LegalScreen key={path} doc={doc} hash={hash} history={history} onClearHistory={() => setHistory(clearHistory())} />
-      ) : result ? (
-        <ResultsScreen key={result.key} result={result} onBack={() => setResult(null)} />
-      ) : showGuide ? (
-        <GuideScreen onBack={() => setShowGuide(false)} />
+        <LegalScreen key={path} doc={doc} hash={hash} history={history} onClearHistory={handleClearHistory} />
+      ) : screen === 'result' && result ? (
+        <ResultsScreen key={result.key} result={result} onSave={saveResult} onBack={goBack} />
+      ) : screen === 'guide' ? (
+        <GuideScreen onBack={goBack} />
       ) : (
         <UploadScreen
           loading={loading}
@@ -88,8 +105,8 @@ export default function App() {
           onFile={handleFile}
           history={history}
           onOpenEntry={openEntry}
-          onClearHistory={() => setHistory(clearHistory())}
-          onOpenGuide={() => setShowGuide(true)}
+          onClearHistory={handleClearHistory}
+          onOpenGuide={() => navigate('/', 'guide')}
         />
       )}
       <footer className="footer">

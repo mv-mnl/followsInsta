@@ -4,8 +4,8 @@
 import { Link } from '../lib/router.jsx';
 import { StoredData } from '../features/StoredData.jsx';
 
-export const UPDATED = '22 de diciembre de 2026';
-export const VERSION = '1.0';
+export const UPDATED = '23 de diciembre de 2026';
+export const VERSION = '1.1';
 
 function Todo({ children }) {
   return <mark className="legal__todo">[COMPLETAR: {children}]</mark>;
@@ -104,7 +104,7 @@ const privacy = {
                 'Hasta que cierres o recargues la página',
               ],
               [
-                'Historial de análisis, solo si marcas «Recordar este resultado»',
+                'Historial de análisis, solo si marcas «Recordar este resultado» o pulsas «Guardar este resultado»',
                 'En el almacenamiento local de tu navegador',
                 'No',
                 'Comparar con tu próximo análisis',
@@ -150,7 +150,7 @@ const privacy = {
           </li>
           <li>
             Guardar tu historial en tu navegador. Base legal: tu consentimiento (artículo 5, literal g, número 1), que das al marcar la casilla
-            «Recordar este resultado». La casilla viene desmarcada y puedes retirar tu consentimiento cuando quieras.
+            «Recordar este resultado» o al pulsar «Guardar este resultado». La casilla viene desmarcada y puedes retirar tu consentimiento cuando quieras.
           </li>
           <li>
             Analizar tu .zip. Lo hace tu propio navegador cuando eliges el archivo; el responsable no tiene acceso a esos datos.
@@ -193,8 +193,8 @@ const privacy = {
             </li>
           </ul>
           <p>
-            Ten en cuenta que cualquier persona que use tu navegador puede ver el historial guardado. En una computadora compartida, deja la
-            casilla sin marcar o borra el historial al terminar.
+            Ten en cuenta que cualquier persona que use tu navegador puede ver el historial guardado. En una computadora compartida, no
+            guardes el resultado o borra el historial al terminar.
           </p>
           <p>
             Si ocurriera una vulneración de seguridad que afectara datos personales, el responsable la notificará a la Agencia de Ciberseguridad
@@ -242,7 +242,7 @@ const privacy = {
       title: 'Cómo retirar tu consentimiento',
       body: () => (
         <p>
-          Deja sin marcar la casilla «Recordar este resultado» y no se guardará nada más. Para borrar lo que ya se guardó, usa «Borrar
+          Deja sin marcar la casilla «Recordar este resultado», no pulses «Guardar este resultado» y no se guardará nada más. Para borrar lo que ya se guardó, usa «Borrar
           historial» en la portada o el botón de <Link to="/cookies#datos-guardados">Cookies y datos guardados</Link>: se borra al momento,
           sin costo y sin tener que escribir a nadie.
         </p>
@@ -291,12 +291,12 @@ const cookies = {
                 'Este sitio',
                 'Guardar tus análisis para compararlos con el próximo: listas de usuarios, fechas y un identificador aleatorio que no sale del navegador',
                 'Hasta que lo borres; como máximo los 10 últimos análisis',
-                'Solo si marcas «Recordar este resultado» antes de analizar',
+                'Solo si marcas «Recordar este resultado» antes de analizar o pulsas «Guardar este resultado» después',
               ],
             ]}
           />
           <p>
-            Sin esa casilla marcada, el sitio no guarda nada en tu navegador. Como no hay cookies ni se guarda nada sin que lo pidas, el sitio no
+            Si no haces ninguna de las dos cosas, el sitio no guarda nada en tu navegador. Como no hay cookies ni se guarda nada sin que lo pidas, el sitio no
             muestra un aviso de cookies.
           </p>
         </>

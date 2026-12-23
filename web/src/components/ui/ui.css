@@ -190,8 +190,33 @@
 }
 .tabs__list {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: var(--space-2);
+}
+/* Móvil: una sola fila deslizable; el margen negativo la lleva hasta el borde de la tarjeta para que
+   se vea cortada, y el relleno deja sitio al foco. Desde 768px, varias filas. */
+.tabs__row {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0 calc(-1 * var(--space-5));
+  padding: var(--space-1) var(--space-5);
+  overflow-x: auto;
+}
+.tabs__row .tabs__tab {
+  flex-shrink: 0;
+}
+.tabs__row--lg {
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+@media (min-width: 768px) {
+  .tabs__row {
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
 }
 .tabs__tab {
   display: inline-flex;
@@ -221,29 +246,38 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Pestañas grandes con el color de su región del gráfico: filas en móvil, columnas desde 768px */
-.tabs__tab--lg {
-  flex: 1 1 100%;
-  gap: var(--space-3);
+/* Pestañas grandes con el color de su región del gráfico: siempre en tres columnas */
+.tabs__row .tabs__tab--lg {
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
   min-width: 0;
-  padding: var(--space-2) var(--space-4);
+  padding: var(--space-2);
   border-radius: var(--radius-lg);
   text-align: left;
 }
 .tabs__tab--lg .tabs__count {
-  font-size: var(--font-size-2xl);
+  font-size: var(--font-size-xl);
+  font-stretch: var(--font-stretch-display);
+  line-height: var(--line-height-tight);
+}
+.tabs__tab--lg .tabs__label {
+  font-size: var(--font-size-sm);
   line-height: var(--line-height-tight);
 }
 @media (min-width: 768px) {
-  .tabs__tab--lg {
-    flex: 1 1 0;
-    flex-direction: column;
-    align-items: flex-start;
+  .tabs__row .tabs__tab--lg {
     gap: 0;
     padding: var(--space-3) var(--space-4);
   }
   .tabs__tab--lg .tabs__count {
     font-size: var(--font-size-3xl);
+    font-stretch: normal;
+  }
+  .tabs__tab--lg .tabs__label {
+    font-size: var(--font-size-md);
+    line-height: var(--line-height);
   }
 }
 .tabs__tab--following {
@@ -275,10 +309,6 @@
 }
 .tabs__tab--lg:hover:not([aria-selected='true']) {
   border-color: var(--color-border-strong);
-}
-.tabs__break {
-  flex-basis: 100%;
-  height: 0;
 }
 
 /* ---------- EmptyState ---------- */
