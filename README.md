@@ -127,6 +127,10 @@ cd server && uv venv && uv pip install -r requirements.txt
 
 Desarrollo: `cd web && npm run dev` (recarga en caliente) y `npm test` para los tests del parser.
 
+### Privacidad y textos legales
+
+La web tiene política de privacidad, página de cookies y términos en `/privacidad`, `/cookies` y `/terminos` (fuente: `web/src/legal/documents.jsx`). No usa cookies; el historial solo se guarda en el navegador si el usuario marca «Recordar», y el servidor no registra las visitas. Antes de publicar, rellena los `[COMPLETAR: …]` y haz que los revise un abogado.
+
 ## Notas Importantes
 
 *   Asegúrate de que la ruta de los archivos HTML coincida con lo esperado por el script (`connections/followers_and_following/`). Si Instagram cambia la estructura de carpetas en el futuro, podrías necesitar ajustar las rutas en `analyze_instagram.py`.

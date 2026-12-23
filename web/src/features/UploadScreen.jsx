@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { Alert, Button, Card, Checkbox, EmptyState, Spinner } from '../components/ui';
 import { entryDate } from '../lib/history.js';
+import { Link } from '../lib/router.jsx';
 
 const dateFmt = new Intl.DateTimeFormat('es', { dateStyle: 'long' });
 
@@ -80,6 +81,9 @@ export function UploadScreen({ loading, error, remember, onRememberChange, onFil
             onChange={(e) => onRememberChange(e.target.checked)}
             label="Recordar este resultado para compararlo con el próximo"
           />
+          <p className="hero__note">
+            Si la marcas, el resultado se guarda solo en este navegador. <Link to="/cookies">Qué se guarda y cómo borrarlo</Link>
+          </p>
         </div>
       </section>
 
