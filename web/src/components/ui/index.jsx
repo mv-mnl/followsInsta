@@ -12,6 +12,7 @@ const ICONS = {
   info: 'M12 11v6M12 7.5v.5M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0',
   alert: 'M12 9v4M12 16.5v.5M10.3 4.2L2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0',
   trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',
+  external: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6',
 };
 
 export function Icon({ name, className = '' }) {

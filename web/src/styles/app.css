@@ -488,6 +488,39 @@
 .user-list__at {
   color: var(--color-text-muted);
 }
+.user-list__link.is-opened {
+  color: var(--color-text-muted);
+}
+.user-list__check {
+  margin-left: var(--space-2);
+}
+
+/* ---------- Abrir perfiles ---------- */
+.opener {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+.opener__progress {
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+.opener__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.opener__actions .btn--primary {
+  overflow-wrap: anywhere;
+}
+.opener__hint {
+  max-width: var(--measure);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
 
 .footer {
   display: flex;

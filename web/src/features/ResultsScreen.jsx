@@ -71,6 +71,15 @@ export function ResultsScreen({ result, onBack }) {
   const [selected, setSelected] = useState(tabs[0].id);
   const tab = tabs.find((t) => t.id === selected) ?? tabs[0];
   const headingRef = useRef(null);
+  // Perfiles abiertos en esta sesión (compartido entre listas; no se guarda).
+  const [opened, setOpened] = useState(() => new Set());
+  const markOpened = (users) => setOpened((prev) => new Set([...prev, ...users]));
+  const resetOpened = (users) =>
+    setOpened((prev) => {
+      const next = new Set(prev);
+      users.forEach((u) => next.delete(u));
+      return next;
+    });
 
   useEffect(() => {
     headingRef.current?.focus();
@@ -125,7 +134,17 @@ export function ResultsScreen({ result, onBack }) {
           selected={tab.id}
           onSelect={setSelected}
         >
-          <UserList title={tab.label} description={tab.description} fileName={tab.file} users={tab.users} emptyTitle={tab.emptyTitle} emptyText={tab.emptyText} />
+          <UserList
+            title={tab.label}
+            description={tab.description}
+            fileName={tab.file}
+            users={tab.users}
+            emptyTitle={tab.emptyTitle}
+            emptyText={tab.emptyText}
+            opened={opened}
+            onOpened={markOpened}
+            onReset={resetOpened}
+          />
         </Tabs>
       </Card>
     </div>
