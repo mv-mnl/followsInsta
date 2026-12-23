@@ -4,7 +4,7 @@ import { ResultsScreen } from './features/ResultsScreen.jsx';
 import { ReportError } from './lib/parser.js';
 import { collectLists, deriveReport } from './lib/report.js';
 import { readExportZip } from './lib/zip.js';
-import { addEntry, clearHistory, loadHistory } from './lib/history.js';
+import { addEntry, clearHistory, entryDate, loadHistory } from './lib/history.js';
 
 export default function App() {
   const [history, setHistory] = useState(loadHistory);
@@ -17,18 +17,19 @@ export default function App() {
     setLoading(true);
     setError(null);
     try {
-      const { lists, warnings } = collectLists(await readExportZip(file));
+      const { lists, warnings, exportedAt } = collectLists(await readExportZip(file));
       const previous = history.entries[0] ?? null;
       let saveFailed = false;
       if (remember) {
-        const next = addEntry(lists);
+        const next = addEntry(lists, exportedAt);
         if (next) setHistory(next);
         else saveFailed = true;
       }
       setResult({
         report: deriveReport(lists, previous?.lists),
-        createdAt: new Date().toISOString(),
-        previousDate: previous?.createdAt ?? null,
+        key: Date.now(),
+        exportedAt,
+        previousDate: previous ? entryDate(previous) : null,
         warnings,
         saveFailed,
       });
@@ -49,8 +50,9 @@ export default function App() {
     const previous = history.entries[index + 1] ?? null;
     setResult({
       report: deriveReport(entry.lists, previous?.lists),
-      createdAt: entry.createdAt,
-      previousDate: previous?.createdAt ?? null,
+      key: entry.id,
+      exportedAt: entryDate(entry),
+      previousDate: previous ? entryDate(previous) : null,
       warnings: [],
       saveFailed: false,
     });
@@ -59,7 +61,7 @@ export default function App() {
   return (
     <main className="page">
       {result ? (
-        <ResultsScreen key={result.createdAt} result={result} onBack={() => setResult(null)} />
+        <ResultsScreen key={result.key} result={result} onBack={() => setResult(null)} />
       ) : (
         <UploadScreen
           loading={loading}
@@ -72,7 +74,7 @@ export default function App() {
           onClearHistory={() => setHistory(clearHistory())}
         />
       )}
-      <footer className="footer muted small">Herramienta independiente, sin relación con Instagram ni Meta.</footer>
+      <footer className="footer">Herramienta independiente, sin relación con Instagram ni Meta.</footer>
     </main>
   );
 }

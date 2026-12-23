@@ -6,22 +6,40 @@
 
 body {
   margin: 0;
-  background: var(--color-bg);
+  background: var(--color-paper);
   color: var(--color-text);
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: var(--font-size-md);
   line-height: var(--line-height);
+  -webkit-font-smoothing: antialiased;
 }
 
 h1,
 h2,
 h3,
-p {
+p,
+ol,
+ul {
   margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-display);
+  font-stretch: var(--font-stretch-display);
+  line-height: var(--line-height-tight);
+  text-wrap: balance;
+}
+
+p {
+  max-width: var(--measure);
 }
 
 a {
   color: var(--color-primary);
+  text-underline-offset: 0.2em;
 }
 
 a:hover {
@@ -30,7 +48,7 @@ a:hover {
 
 :focus-visible {
   outline: var(--focus-width) solid var(--color-focus);
-  outline-offset: var(--focus-width);
+  outline-offset: var(--focus-offset);
 }
 
 .visually-hidden {
@@ -43,7 +61,9 @@ a:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0s !important;
     transition: none !important;
   }

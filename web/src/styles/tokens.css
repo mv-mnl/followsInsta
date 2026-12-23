@@ -1,4 +1,5 @@
-/* Única fuente de colores, espaciados y tipografía. No usar valores sueltos fuera de aquí. */
+/* Única fuente de colores, medidas y tipografía. No usar valores sueltos fuera de aquí.
+   Breakpoint único: min-width 768px (las media queries no admiten variables, se escribe literal). */
 :root {
   /* Espaciado: 4, 8, 12, 16, 24, 32, 48 */
   --space-1: 4px;
@@ -9,74 +10,119 @@
   --space-6: 32px;
   --space-7: 48px;
 
+  /* Radios por jerarquía: barras del gráfico < controles < paneles */
   --radius-sm: 4px;
   --radius-md: 8px;
-  --radius-lg: 12px;
+  --radius-lg: 16px;
   --radius-full: 999px;
 
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  /* Tipografía: Bricolage para titulares y cifras; Atkinson Hyperlegible para texto y usernames */
+  --font-display: 'Bricolage Grotesque Variable', 'Arial Narrow', sans-serif;
+  --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  /* Escala clásica (Bringhurst): 14 · 16 · 21 · 28 · 36 · 48 · 72 */
   --font-size-sm: 0.875rem;
   --font-size-md: 1rem;
-  --font-size-lg: 1.25rem;
-  --font-size-xl: 1.5rem;
-  --font-size-2xl: 2rem;
+  --font-size-lg: 1.3125rem;
+  --font-size-xl: 1.75rem;
+  --font-size-2xl: 2.25rem;
+  --font-size-3xl: 3rem;
+  --font-size-display: 4.5rem;
   --font-weight-regular: 400;
-  --font-weight-medium: 500;
   --font-weight-bold: 700;
+  --font-weight-display: 760;
+  --font-stretch-display: 82%;
   --line-height: 1.5;
+  --line-height-tight: 1.05;
+  --measure: 60ch;
 
-  --content-width: 960px;
+  /* Medidas de controles y piezas */
+  --control-height: 44px;
+  --icon-size: 20px;
+  --checkbox-size: 20px;
   --border-width: 1px;
+  --border-width-strong: 2px;
   --focus-width: 2px;
-  --transition: 120ms ease;
+  --focus-offset: 2px;
+  --opacity-disabled: 0.5;
+  --content-width: 1040px;
+  --search-width: 360px;
+  --list-column-min: 220px;
+  --chart-bar-height: 44px;
+  --chart-min-segment: 10px;
 
-  /* Colores (claro). Todos los pares texto/fondo cumplen WCAG AA. */
-  --color-bg: #f6f6f9;
+  /* Movimiento */
+  --duration-fast: 120ms;
+  --duration-chart: 700ms;
+  --duration-spin: 700ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Colores (claro). Pares texto/fondo verificados con WCAG AA. */
+  --color-paper: #eef1f6;
   --color-surface: #ffffff;
-  --color-surface-muted: #eeeef3;
-  --color-border: #d4d4de;
-  --color-border-strong: #8a8aa0;
-  --color-text: #16161d;
-  --color-text-muted: #50506a;
-  --color-primary: #4b38c4;
-  --color-primary-hover: #3c2ca3;
-  --color-on-primary: #ffffff;
-  --color-primary-soft: #ecebfb;
-  --color-focus: #4b38c4;
+  --color-surface-muted: #e3e8f0;
+  --color-border: #cbd2de;
+  --color-border-strong: #66728c;
+  --color-text: #1b2233;
+  --color-text-muted: #4a5570;
+
+  /* Los dos conjuntos y su intersección (azul + amarillo = verde) */
+  --color-following: #2f4bd8;
+  --color-following-soft: #dce2fb;
+  --color-on-following: #ffffff;
+  --color-followers: #f2b02e;
+  --color-followers-soft: #fcebc2;
+  --color-followers-text: #7d5200;
+  --color-on-followers: #1b2233;
+  --color-mutual: #227a49;
+  --color-mutual-soft: #d3ebdc;
+  --color-mutual-text: #1a6339;
+  --color-on-mutual: #ffffff;
+
+  --color-primary: var(--color-following);
+  --color-primary-hover: #2239b0;
+  --color-on-primary: var(--color-on-following);
+  --color-primary-soft: var(--color-following-soft);
+  --color-focus: var(--color-following);
+
   --color-danger: #b42318;
-  --color-danger-hover: #912018;
-  --color-danger-soft: #fef1f0;
-  --color-success: #0b6b40;
-  --color-success-soft: #e9f8ef;
-  --color-warning: #8a4b00;
-  --color-warning-soft: #fff6e5;
-  --color-shadow: rgb(22 22 29 / 8%);
+  --color-danger-soft: #fdeceb;
+  --color-success: #1f6f43;
+  --color-success-soft: #ddf1e5;
+  --color-warning: #7d5200;
+  --color-warning-soft: #fdf1d6;
 
   color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-bg: #101015;
-    --color-surface: #1a1a22;
-    --color-surface-muted: #24242e;
-    --color-border: #343442;
-    --color-border-strong: #7a7a92;
-    --color-text: #ededf3;
-    --color-text-muted: #a9a9bd;
-    --color-primary: #a89bff;
-    --color-primary-hover: #c1b8ff;
-    --color-on-primary: #14141b;
-    --color-primary-soft: #26223f;
-    --color-focus: #a89bff;
-    --color-danger: #ff8f85;
-    --color-danger-hover: #ffb0a8;
-    --color-danger-soft: #2f1816;
-    --color-success: #74e3a7;
-    --color-success-soft: #12291d;
-    --color-warning: #ffc266;
-    --color-warning-soft: #2d2210;
-    --color-shadow: rgb(0 0 0 / 40%);
+    --color-paper: #121826;
+    --color-surface: #1a2233;
+    --color-surface-muted: #253047;
+    --color-border: #33405a;
+    --color-border-strong: #8290ac;
+    --color-text: #eef1f7;
+    --color-text-muted: #aeb8cc;
+
+    --color-following: #8ea0ff;
+    --color-following-soft: #28325c;
+    --color-on-following: #121826;
+    --color-followers: #f5c04f;
+    --color-followers-soft: #3d3114;
+    --color-followers-text: #f5c04f;
+    --color-on-followers: #121826;
+    --color-mutual: #6cd09a;
+    --color-mutual-soft: #173b28;
+    --color-mutual-text: #6cd09a;
+    --color-on-mutual: #121826;
+
+    --color-primary-hover: #b3c0ff;
+
+    --color-danger: #ff9b91;
+    --color-danger-soft: #3a1a18;
+    --color-success: #6cd09a;
+    --color-success-soft: #173b28;
+    --color-warning: #f5c04f;
+    --color-warning-soft: #3d3114;
   }
 }

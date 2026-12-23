@@ -29,11 +29,16 @@ function persist(data) {
 }
 
 // Devuelve el historial actualizado, o null si no se pudo guardar.
-export function addEntry(lists) {
+export function addEntry(lists, exportedAt = null) {
   const data = loadHistory();
-  const entry = { id: randomId(), createdAt: new Date().toISOString(), lists };
+  const entry = { id: randomId(), createdAt: new Date().toISOString(), exportedAt, lists };
   const next = { ...data, entries: [entry, ...data.entries].slice(0, MAX_ENTRIES) };
   return persist(next) ? next : null;
+}
+
+// Fecha que identifica un análisis: la del export; las entradas antiguas solo tienen la del análisis.
+export function entryDate(entry) {
+  return entry.exportedAt ?? entry.createdAt;
 }
 
 export function clearHistory() {

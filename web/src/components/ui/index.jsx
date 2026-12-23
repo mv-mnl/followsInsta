@@ -1,6 +1,27 @@
 import { useId, useRef } from 'react';
 import './ui.css';
 
+// Iconos de trazo (24×24). Siempre decorativos: el texto acompañante da el significado.
+const ICONS = {
+  lock: 'M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z',
+  check: 'M5 12.5l4.5 4.5L19 7.5',
+  back: 'M15 5l-7 7 7 7',
+  copy: 'M9 9h11v11H9zM5 15H4V4h11v1',
+  download: 'M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14',
+  upload: 'M12 20V9m0 0l-4.5 4.5M12 9l4.5 4.5M5 4h14',
+  info: 'M12 11v6M12 7.5v.5M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0',
+  alert: 'M12 9v4M12 16.5v.5M10.3 4.2L2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0',
+  trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',
+};
+
+export function Icon({ name, className = '' }) {
+  return (
+    <svg className={`icon ${className}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={ICONS[name]} />
+    </svg>
+  );
+}
+
 export function Spinner({ label }) {
   return (
     <>
@@ -10,11 +31,11 @@ export function Spinner({ label }) {
   );
 }
 
-export function Button({ variant = 'secondary', size, loading = false, disabled, children, className = '', ...props }) {
-  const classes = ['btn', `btn--${variant}`, size && `btn--${size}`, className].filter(Boolean).join(' ');
+export function Button({ variant = 'secondary', icon, loading = false, disabled, children, className = '', ...props }) {
+  const classes = ['btn', `btn--${variant}`, className].filter(Boolean).join(' ');
   return (
     <button type="button" className={classes} disabled={disabled || loading} aria-busy={loading || undefined} {...props}>
-      {loading && <Spinner />}
+      {loading ? <Spinner /> : icon && <Icon name={icon} />}
       {children}
     </button>
   );
@@ -24,12 +45,17 @@ export function Card({ as: Tag = 'section', className = '', ...props }) {
   return <Tag className={`card ${className}`} {...props} />;
 }
 
-export function Alert({ tone = 'info', title, children }) {
+const ALERT_ICONS = { info: 'info', error: 'alert', warning: 'alert', success: 'lock' };
+
+export function Alert({ tone = 'info', icon, title, children }) {
   const live = tone === 'error' ? 'alert' : 'status';
   return (
     <div className={`alert alert--${tone}`} role={live}>
-      {title && <p className="alert__title">{title}</p>}
-      {children && <div>{children}</div>}
+      <Icon name={icon ?? ALERT_ICONS[tone]} className="alert__icon" />
+      <div className="alert__body">
+        {title && <p className="alert__title">{title}</p>}
+        {children && <div>{children}</div>}
+      </div>
     </div>
   );
 }
@@ -65,9 +91,11 @@ export function EmptyState({ title, children }) {
 }
 
 // Pestañas accesibles (patrón WAI-ARIA): flechas, Inicio y Fin mueven el foco.
+// Cada pestaña admite size 'lg' y tone ('following' | 'mutual' | 'followers'); breakBefore la pasa a otra fila.
 export function Tabs({ label, tabs, selected, onSelect, children }) {
   const baseId = useId();
   const refs = useRef({});
+
   function onKeyDown(event) {
     // Partir de la pestaña con foco (puede no ser la seleccionada).
     const focused = tabs.findIndex((t) => refs.current[t.id] === document.activeElement);
@@ -85,7 +113,9 @@ export function Tabs({ label, tabs, selected, onSelect, children }) {
       <div role="tablist" aria-label={label} className="tabs__list" onKeyDown={onKeyDown}>
         {tabs.map((tab) => {
           const active = tab.id === selected;
-          return (
+          const classes = ['tabs__tab', tab.size === 'lg' && 'tabs__tab--lg', tab.tone && `tabs__tab--${tab.tone}`].filter(Boolean).join(' ');
+          return [
+            tab.breakBefore && <span key={`${tab.id}-break`} className="tabs__break" role="presentation" />,
             <button
               key={tab.id}
               ref={(el) => (refs.current[tab.id] = el)}
@@ -95,13 +125,22 @@ export function Tabs({ label, tabs, selected, onSelect, children }) {
               aria-selected={active}
               aria-controls={`${baseId}-panel`}
               tabIndex={active ? 0 : -1}
-              className="tabs__tab"
+              className={classes}
               onClick={() => onSelect(tab.id)}
             >
-              {tab.label}
-              {tab.count != null && <span className="tabs__badge">{tab.count}</span>}
-            </button>
-          );
+              {tab.size === 'lg' ? (
+                <>
+                  <span className="tabs__count">{tab.count}</span>
+                  <span className="tabs__label">{tab.label}</span>
+                </>
+              ) : (
+                <>
+                  <span className="tabs__label">{tab.label}</span>
+                  {tab.count != null && <span className="tabs__count">{tab.count}</span>}
+                </>
+              )}
+            </button>,
+          ];
         })}
       </div>
       <div role="tabpanel" id={`${baseId}-panel`} aria-labelledby={`${baseId}-tab-${selected}`} tabIndex={0} className="tabs__panel">

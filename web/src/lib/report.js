@@ -2,17 +2,20 @@ import { ReportError, classifyPath, usersFromHtml, usersFromJson } from './parse
 
 const sorted = (iterable) => Array.from(iterable).sort();
 
-// files: [{ path, text }] con los archivos relevantes del zip.
-// Devuelve las listas "crudas" (lo que se guarda en el historial).
+// files: [{ path, text, date? }] con los archivos relevantes del zip.
+// Devuelve las listas "crudas" (lo que se guarda en el historial) y la fecha del export
+// (la más reciente de los archivos del zip, que Instagram fecha al generarlo).
 export function collectLists(files) {
   const sets = { followers: new Set(), following: new Set(), pending: new Set(), recentlyUnfollowed: new Set() };
   const present = {};
   const warnings = [];
+  let exportedAt = null;
 
-  for (const { path, text } of files) {
+  for (const { path, text, date } of files) {
     const info = classifyPath(path);
     if (!info) continue;
     present[info.kind] = true;
+    if (date instanceof Date && !Number.isNaN(date.getTime()) && (!exportedAt || date > exportedAt)) exportedAt = date;
     try {
       const users = info.format === 'json' ? usersFromJson(text) : usersFromHtml(text, { preferTable: info.kind === 'pending' });
       users.forEach((u) => sets[info.kind].add(u));
@@ -40,6 +43,7 @@ export function collectLists(files) {
       recentlyUnfollowed: present.recentlyUnfollowed ? sorted(sets.recentlyUnfollowed) : null,
     },
     warnings,
+    exportedAt: exportedAt ? exportedAt.toISOString() : null,
   };
 }
 

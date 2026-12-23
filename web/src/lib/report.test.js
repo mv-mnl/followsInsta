@@ -67,6 +67,12 @@ describe('collectLists + deriveReport', () => {
     expect(warnings).toContain('El export no incluye solicitudes pendientes.');
   });
 
+  it('toma como fecha del export la más reciente de los archivos', () => {
+    const dated = files.map((f, i) => ({ ...f, date: new Date(Date.UTC(2026, 11, 3 + i)) }));
+    expect(collectLists(dated).exportedAt).toBe('2026-12-05T00:00:00.000Z');
+    expect(collectLists(files).exportedAt).toBeNull();
+  });
+
   it('compara con un análisis anterior', () => {
     const { lists } = collectLists(files);
     const r = deriveReport(lists, { followers: ['ana', 'eva'] });
