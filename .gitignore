@@ -4,19 +4,16 @@
 # 2. No ignorar este archivo .gitignore
 !.gitignore
 
-# 4. Permitir archivos específicos por extensión o nombre
-!*.py
-!*.sh
+# 3. Documentación
 !README.md
 !CLAUDE.md
-!MEJORAS.md
 
-# 5. Configuración de Claude Code (la local es personal)
+# 4. Configuración de Claude Code (la local es personal)
 !.claude/
 !.claude/**
 .claude/settings.local.json
 
-# 6. Web (frontend) y servidor, sin dependencias ni builds
+# 5. Web (frontend) y servidor, sin dependencias ni builds
 !web/
 !web/**
 web/node_modules/

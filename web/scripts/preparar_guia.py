@@ -4,7 +4,7 @@ Recorta cada captura a la zona útil, tapa los datos personales con bloques sól
 que puede revertirse) y marca con un recuadro el elemento a pulsar. Las coordenadas están en la
 miniatura de 1280 px de ancho; si Instagram cambia su interfaz, haz capturas nuevas y ajústalas.
 
-Uso:  python3 -I web/scripts/preparar_guia.py vistasInstagram web/public/guia
+Uso:  python3 -I web/scripts/preparar_guia.py <carpeta-de-capturas> web/public/guia
 
 Las capturas originales contienen datos personales: nunca las subas al repositorio.
 """

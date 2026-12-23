@@ -70,7 +70,7 @@ export function deriveReport(lists, previousLists = null) {
   return report;
 }
 
-// Mismo formato que resultados/*.txt de la CLI, compatible con open_profiles.py.
+// Formato del .txt descargable: título y luego «N. usuario» por línea.
 export function toTxt(title, users) {
   return [`${title} (${users.length}):`, ...users.map((u, i) => `${i + 1}. ${u}`)].join('\n') + '\n';
 }

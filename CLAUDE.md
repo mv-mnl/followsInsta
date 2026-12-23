@@ -2,35 +2,24 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Analiza el export de "Descargar tu información" de Instagram (seguidores/seguidos). Dos versiones:
-
-- **CLI** (raíz): scripts Python 3 solo con librería estándar.
-- **Web** (`web/` + `server/`): Vite + React. Todo se procesa en el navegador; el servidor no guarda ningún dato del usuario.
-
-## CLI: flujo y datos
-
-- Entrada: `connections/followers_and_following/{following.html, followers_1.html, pending_follow_requests.html}`. Las rutas están hardcodeadas en `analyze_instagram.py` y son relativas al cwd: ejecutar siempre desde la raíz del repo.
-- Salida: `resultados/*.txt` con formato `N. usuario` por línea (la primera línea es un título). `open_profiles.py` depende de ese formato; si cambias uno, cambia el otro.
-- Los usuarios de followers/following se extraen de los `href` de instagram.com; los pendientes, de celdas `<td>` ("Username"/"Nombre de usuario"), porque el export soporta inglés y español.
-- `connections/` y `resultados/` contienen datos personales reales: nunca commitearlos ni mostrarlos en salidas externas.
+Web (Vite + React en `web/`, servida por FastAPI en `server/`) que analiza el export de "Descargar tu información" de Instagram (seguidores/seguidos). Todo se procesa en el navegador; el servidor no guarda ningún dato del usuario.
 
 ## Web
 
 - Comandos (en `web/`): `npm test` (vitest, lógica en `src/lib/`), `npm run build`. Servidor: `cd server && uv venv && uv pip install -r requirements.txt && .venv/bin/uvicorn main:app` (necesita `web/dist`).
 - Requisito de privacidad: el zip y los resultados nunca salen del navegador. No añadas endpoints que reciban datos, ni analytics, fuentes o CDNs externos. El historial va solo en `localStorage` (`src/lib/history.js`).
 - `server/main.py` envía una CSP con `connect-src 'none'` y `style-src 'self'`: no uses `fetch`, atributos `style=` ni scripts inline (el navegador los bloquea en producción, aunque en `npm run dev` funcionen).
-- Guía con capturas: `src/features/GuideScreen.jsx` usa las imágenes de `public/guia/`, generadas con `web/scripts/preparar_guia.py` desde capturas originales (p. ej. `vistasInstagram/`) que contienen datos personales: nunca las commitees ni las copies a `public/`. Toda captura nueva se recorta y se tapa con bloques sólidos (no desenfoque) antes de usarla.
+- Parser (`src/lib/parser.js`): lee todos los `followers_*`, HTML o JSON, y normaliza los usuarios; el export puede venir en inglés o español.
+- Abrir perfiles (`src/features/ProfileOpener.jsx`): sin permiso de ventanas emergentes el navegador solo deja abrir una pestaña por clic; por eso abre de uno en uno o en tandas (máx. 50) y avisa si se bloquean. Los perfiles abiertos viven en el estado de `ResultsScreen` y no se guardan.
+- Guía con capturas: `src/features/GuideScreen.jsx` usa las imágenes de `public/guia/`, generadas con `web/scripts/preparar_guia.py` desde capturas originales que contienen datos personales: nunca las commitees ni las copies a `public/`. Toda captura nueva se recorta y se tapa con bloques sólidos (no desenfoque) antes de usarla.
 - Textos legales en `src/legal/documents.jsx` (páginas `/privacidad`, `/cookies`, `/terminos`, enlazadas en el pie). Describen el comportamiento real: hoy no hay cookies, lo único guardado es `followsinsta:v1` en `localStorage` solo si el usuario marca «Recordar» (desmarcada por defecto), y `server/main.py` desactiva el log de accesos de uvicorn. Si cambias qué se guarda, qué se envía, qué scripts se cargan o reactivas el log, actualiza esos textos, sube `VERSION` y cambia `UPDATED`. Antes de añadir publicidad o cualquier script de terceros hace falta un banner de consentimiento que los bloquee hasta aceptar (y abrir la CSP solo para ese dominio). Los `[COMPLETAR: …]` los rellena el responsable; no inventes esos datos.
 - Las rutas de la SPA (`src/lib/router.jsx`) necesitan su ruta en `server/main.py` (`LEGAL_PATHS`) para que funcionen al entrar directamente por URL.
 - Escribe los `useEffect` con llaves (`useEffect(() => { ... }, [])`): en Chrome reciente `window.scrollTo()` devuelve una promesa y, si el efecto la devuelve, React falla al desmontar.
-- El parser web (`src/lib/parser.js`) ya incluye las mejoras de `MEJORAS.md` (todos los `followers_*`, JSON, normalización); la CLI aún no.
+- Exports reales de Instagram y capturas sin tapar contienen datos personales: nunca los commitees ni los muestres en salidas externas. Para probar, usa un zip sintético fuera del repo.
 
 ## Cuidado
 
-- `ejecutar.sh` termina con `rm -rf !(...)`: borra todo archivo no oculto de la raíz que no esté en su lista blanca. No lo ejecutes para probar cambios; si agregas archivos de nivel raíz que deban sobrevivir, añádelos a esa lista.
-- `open_profiles.py` (y por tanto `ejecutar.sh`) es interactivo (`input()`) y abre el navegador: no se puede ejecutar de forma no interactiva. Para probar el parser usa `/verificar-analisis`.
-- `.gitignore` ignora todo (`*`) y solo permite `*.py`, `*.sh`, `README.md`, `CLAUDE.md`, `MEJORAS.md`, `.claude/`, `web/` y `server/`. Un archivo nuevo de raíz de otro tipo necesita su propia regla `!` o no se commiteará.
-- El README menciona `rm.sh`, pero la limpieza ahora vive al final de `ejecutar.sh`.
+- `.gitignore` ignora todo (`*`) y solo permite `README.md`, `CLAUDE.md`, `.claude/`, `web/` y `server/`. Un archivo nuevo de raíz necesita su propia regla `!` o no se commiteará.
 
 ## Git
 
@@ -38,9 +27,9 @@ Analiza el export de "Descargar tu información" de Instagram (seguidores/seguid
 
 ## Convenciones
 
-- La CLI no tiene tests; la web sí (`npm test`). No hay linter ni formatter.
+- Tests con `npm test` en `web/`. No hay linter ni formatter.
 - Commits en español con Conventional Commits (`feat:`, `fix:`, `docs:`, `refactor:`...).
-- Mensajes al usuario en los scripts en español.
+- Textos de la interfaz en español.
 
 ## Diseño
 
