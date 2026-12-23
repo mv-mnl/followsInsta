@@ -1,0 +1,237 @@
+/* Layout y piezas de la app. Solo tokens de tokens.css. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4) var(--space-7);
+}
+
+@media (min-width: 768px) {
+  .page {
+    padding: var(--space-7) var(--space-5);
+  }
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.stack--lg {
+  gap: var(--space-5);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.row--between {
+  justify-content: space-between;
+}
+
+.page-title {
+  font-size: var(--font-size-xl);
+  line-height: 1.2;
+}
+@media (min-width: 768px) {
+  .page-title {
+    font-size: var(--font-size-2xl);
+  }
+}
+.page-title:focus {
+  outline: none;
+}
+
+.section-title {
+  font-size: var(--font-size-lg);
+}
+
+.lead {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-md);
+}
+@media (min-width: 768px) {
+  .lead {
+    font-size: var(--font-size-lg);
+  }
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+.small {
+  font-size: var(--font-size-sm);
+}
+.error-text {
+  color: var(--color-danger);
+}
+
+/* ---------- Dropzone ---------- */
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-4);
+  border: var(--focus-width) dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-muted);
+  text-align: center;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+@media (min-width: 768px) {
+  .dropzone {
+    padding: var(--space-7) var(--space-5);
+  }
+}
+.dropzone--active {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+.dropzone--disabled {
+  cursor: progress;
+}
+.dropzone__title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+}
+.dropzone__status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--font-weight-medium);
+}
+
+.privacy {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-success-soft);
+  color: var(--color-success);
+  font-size: var(--font-size-sm);
+}
+
+/* ---------- Cómo conseguir el archivo ---------- */
+.howto summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+.howto__steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-5);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Historial ---------- */
+.history {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.history__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: var(--border-width) solid var(--color-border);
+}
+.history__date {
+  font-weight: var(--font-weight-medium);
+}
+
+/* ---------- Resumen ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 768px) {
+  .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.stat--highlight {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+.stat__value {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+.stat__label {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* ---------- Listas de usuarios ---------- */
+.list-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+@media (min-width: 768px) {
+  .list-toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .list-toolbar .field {
+    flex: 1;
+    max-width: 360px;
+  }
+}
+
+.user-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+  padding-left: var(--space-6);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 768px) {
+  .user-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1200px) {
+  .user-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.user-list__link {
+  display: inline-block;
+  padding: var(--space-1) 0;
+  overflow-wrap: anywhere;
+}
+
+.footer {
+  text-align: center;
+}

@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$(jq -r \".tool_response.filePath // .tool_input.file_path\"); case \"$f\" in *.py) python3 -c \"import ast,sys; ast.parse(open(sys.argv[1],encoding=\\\"utf-8\\\").read(), sys.argv[1])\" \"$f\" || exit 2;; esac",
+            "timeout": 30,
+            "statusMessage": "Verificando sintaxis Python..."
+          }
+        ]
+      }
+    ]
+  }
+}

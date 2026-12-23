@@ -90,6 +90,20 @@ bash rm.sh
 
 *(Igualmente, si es necesario, dale permisos antes: `chmod +x rm.sh`)*
 
+## Versión web
+
+En `web/` hay una versión web: subes el `.zip` del export (HTML o JSON) y te muestra el desglose. **Todo se procesa en tu navegador**: el servidor solo sirve la página, no recibe ni guarda ningún dato, y su cabecera CSP (`connect-src 'none'`) impide que la página envíe datos a ningún sitio. El historial para comparar análisis se guarda únicamente en el navegador.
+
+Requisitos: Node.js 20+ y Python 3 con [uv](https://docs.astral.sh/uv/).
+
+```bash
+cd web && npm install && npm run build && cd ..
+cd server && uv venv && uv pip install -r requirements.txt
+.venv/bin/uvicorn main:app --port 8000   # abre http://localhost:8000
+```
+
+Desarrollo: `cd web && npm run dev` (recarga en caliente) y `npm test` para los tests del parser.
+
 ## Notas Importantes
 
 *   Asegúrate de que la ruta de los archivos HTML coincida con lo esperado por el script (`connections/followers_and_following/`). Si Instagram cambia la estructura de carpetas en el futuro, podrías necesitar ajustar las rutas en `analyze_instagram.py`.
