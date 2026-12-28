@@ -16,6 +16,37 @@ cd server && uv venv && uv pip install -r requirements.txt
 
 Desarrollo: `cd web && npm run dev` (recarga en caliente) y `npm test` para los tests del parser.
 
+## Docker
+
+```bash
+docker compose up -d --build   # abre http://localhost:8090
+```
+
+La imagen ejecuta los tests y el build. Sin `.env` solo arranca la web, accesible únicamente desde esa máquina.
+
+## Producción: Cloudflare y despliegue automático
+
+Hacen falta Docker en el servidor y el dominio en una cuenta de Cloudflare. No hay que abrir puertos en el router.
+
+1. En Cloudflare, entra en **Zero Trust**, **Networks**, **Tunnels**, crea un túnel de tipo **Cloudflared** y copia su token.
+2. En ese túnel añade un *public hostname*: tu dominio (`followinsta.manuelmv.net`), tipo **HTTP** y URL `web:8000`.
+3. En el servidor, dentro del repositorio: `cp .env.example .env && chmod 600 .env`, pega el token en `TUNNEL_TOKEN` y ejecuta `docker compose up -d --build`.
+
+Ajustes del dominio en Cloudflare, para que la política de privacidad siga siendo cierta:
+
+- **Always Use HTTPS**: activado.
+- **Bot Fight Mode**, **JavaScript detections** y **Under Attack Mode**: desactivados (ponen cookies).
+- **Web Analytics**, **Rocket Loader** y **Zaraz**: desactivados (añaden scripts).
+- **Network Error Logging**: desactivado (el navegador enviaría informes a Cloudflare).
+
+Para comprobarlo, `curl -sI https://tu-dominio/` no debe mostrar `set-cookie`, `nel` ni `report-to`.
+
+El servicio `updater` consulta GitHub cada minuto. Con cada push a `main` descarga ese commit, ejecuta los tests, construye la imagen y reemplaza la web (con uno o dos segundos de corte). Si algo falla, sigue la versión anterior. No toca tu copia del repositorio.
+
+- Ver qué hace: `docker compose logs -f updater`.
+- Los cambios en `compose.yaml`, `deploy/` o `.env` no se despliegan solos: actualiza el repositorio en el servidor y ejecuta `docker compose up -d`; si cambió `deploy/actualizar.sh`, también `docker compose restart updater`.
+- Quien pueda hacer push a `main` puede publicar en tu sitio: protege la cuenta de GitHub con verificación en dos pasos.
+
 ## Privacidad y textos legales
 
 La web tiene política de privacidad, página de cookies y términos en `/privacidad`, `/cookies` y `/terminos` (fuente: `web/src/legal/documents.jsx`). No usa cookies; el historial solo se guarda en el navegador si el usuario marca «Recordar» o pulsa «Guardar este resultado», y el servidor no registra las visitas. Antes de publicar, rellena los `[COMPLETAR: …]` y haz que los revise un abogado.

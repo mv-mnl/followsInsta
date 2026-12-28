@@ -4,8 +4,8 @@
 import { Link } from '../lib/router.jsx';
 import { StoredData } from '../features/StoredData.jsx';
 
-export const UPDATED = '23 de diciembre de 2026';
-export const VERSION = '1.1';
+export const UPDATED = '28 de diciembre de 2026';
+export const VERSION = '1.2';
 
 function Todo({ children }) {
   return <mark className="legal__todo">[COMPLETAR: {children}]</mark>;
@@ -80,9 +80,10 @@ const privacy = {
         <>
           <Contact />
           <p>
-            El sitio funciona en un servidor propio ubicado en El Salvador. No hay empresas contratadas que traten datos por cuenta del
-            responsable (encargados), ni almacenamiento en la nube de terceros. <Todo>si usas un proxy, CDN o túnel delante del servidor,
-            indícalo aquí con sus datos de contacto</Todo>
+            El sitio funciona en un servidor propio ubicado en El Salvador. Las visitas llegan a él a través de Cloudflare, Inc. (101 Townsend
+            St., San Francisco, CA 94107, Estados Unidos; privacyquestions@cloudflare.com), que hace de intermediario entre tu navegador y el
+            servidor (encargado). Cloudflare recibe los datos técnicos de la visita, pero no tu .zip ni tus resultados, que no salen de tu
+            navegador.
           </p>
         </>
       ),
@@ -112,10 +113,10 @@ const privacy = {
               ],
               [
                 'Dirección IP, fecha y hora, página pedida y datos técnicos del navegador',
-                'En el servidor del sitio',
+                'En la red de Cloudflare y en el servidor del sitio',
                 'Sí, solo para responder a tu navegador',
-                'Enviarte los archivos de la página',
-                'No se guardan: el registro de visitas del servidor está desactivado',
+                'Enviarte los archivos de la página y proteger el sitio de ataques',
+                'El servidor del sitio no los guarda: su registro de visitas está desactivado. Cloudflare los conserva según su propia política de privacidad',
               ],
             ]}
           />
@@ -165,8 +166,13 @@ const privacy = {
       body: () => (
         <>
           <p>
-            Con nadie. No se venden, no se ceden y no hay transferencias internacionales. El sitio no usa servicios de analítica, publicidad,
-            fuentes ni scripts de terceros.
+            Tu .zip, tus resultados y tu historial, con nadie: no salen de tu navegador. No se vende ningún dato, y el sitio no usa servicios
+            de analítica, publicidad, fuentes ni scripts de terceros.
+          </p>
+          <p>
+            Los datos técnicos de tu visita (dirección IP, fecha y hora, página pedida y datos del navegador) pasan por Cloudflare, que tiene
+            servidores en varios países, incluido Estados Unidos. Eso supone una transferencia internacional de esos datos.{' '}
+            <Todo>revisar con un abogado la base legal y los requisitos de esta transferencia</Todo>
           </p>
           <p>
             Si pulsas un nombre de usuario se abre instagram.com, que aplica su propia política de privacidad. El sitio pide a tu navegador que no
@@ -186,7 +192,7 @@ const privacy = {
               código, cargar recursos de otros sitios y enviar formularios. La página no envía tu archivo a ningún sitio, y el navegador
               bloquearía cualquier intento de hacerlo por esas vías.
             </li>
-            <li>Todo el código, las fuentes y las imágenes se sirven desde el propio sitio, sin servicios externos.</li>
+            <li>Todo el código, las fuentes y las imágenes se sirven desde el dominio del propio sitio, a través de Cloudflare.</li>
             <li>No hay contraseñas, cuentas ni bases de datos de usuarios que puedan filtrarse.</li>
             <li>
               Conexión cifrada: <Todo>confirmar que el sitio se sirve solo por HTTPS antes de publicar esta frase</Todo>

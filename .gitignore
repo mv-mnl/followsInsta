@@ -8,12 +8,20 @@
 !README.md
 !CLAUDE.md
 
-# 4. Configuración de Claude Code (la local es personal)
+# 4. Docker y despliegue (el .env real tiene secretos y sigue ignorado)
+!Dockerfile
+!.dockerignore
+!compose.yaml
+!.env.example
+!deploy/
+!deploy/**
+
+# 5. Configuración de Claude Code (la local es personal)
 !.claude/
 !.claude/**
 .claude/settings.local.json
 
-# 5. Web (frontend) y servidor, sin dependencias ni builds
+# 6. Web (frontend) y servidor, sin dependencias ni builds
 !web/
 !web/**
 web/node_modules/

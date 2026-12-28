@@ -36,6 +36,17 @@ CSP = "; ".join(
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 
 
+def cache_control(path: str) -> str:
+    # no-transform impide que Cloudflare modifique el HTML (analítica, ofuscación de correos…).
+    # Se decide por la ruta porque las respuestas 304 no llevan content-type.
+    if path.endswith(".html") or "." not in path:
+        return "public, no-cache, no-transform"
+    # Vite pone un hash en el nombre de estos archivos: si cambian, cambia la URL.
+    if path.startswith("/assets/"):
+        return "public, max-age=31536000, immutable"
+    return "public, max-age=3600"
+
+
 @app.middleware("http")
 async def security_headers(request: Request, call_next):
     response = await call_next(request)
@@ -43,6 +54,10 @@ async def security_headers(request: Request, call_next):
     response.headers["Referrer-Policy"] = "no-referrer"
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+    if request.url.path == "/healthz" or response.status_code >= 400:
+        response.headers["Cache-Control"] = "no-store"
+    else:
+        response.headers["Cache-Control"] = cache_control(request.url.path)
     return response
 
 

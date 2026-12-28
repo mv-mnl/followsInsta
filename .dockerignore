@@ -1,0 +1,7 @@
+# Igual que .gitignore: se ignora todo y solo entra lo que la imagen necesita.
+*
+!web/
+!server/main.py
+!server/requirements.txt
+web/node_modules/
+web/dist/

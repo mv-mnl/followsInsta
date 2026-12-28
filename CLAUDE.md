@@ -18,9 +18,15 @@ Web (Vite + React en `web/`, servida por FastAPI en `server/`) que analiza el ex
 - Escribe los `useEffect` con llaves (`useEffect(() => { ... }, [])`): en Chrome reciente `window.scrollTo()` devuelve una promesa y, si el efecto la devuelve, React falla al desmontar.
 - Exports reales de Instagram y capturas sin tapar contienen datos personales: nunca los commitees ni los muestres en salidas externas. Para probar, usa un zip sintético fuera del repo.
 
+## Despliegue
+
+- `compose.yaml`: `web` (siempre), y `tunnel` (Cloudflare Tunnel) y `updater` con el perfil `produccion`, que activa `.env`. Pasos en el README.
+- `deploy/actualizar.sh` construye cada commit nuevo de `main` desde GitHub, no desde la copia local; un push a `main` se publica solo si pasan los tests del `Dockerfile`. No añadas un webhook ni publiques puertos en `updater`: tiene el socket de Docker.
+- El sitio pasa por Cloudflare y los textos legales lo dicen. `no-transform` en el HTML (`server/main.py`) evita que inyecte scripts; no lo quites. Los ajustes del panel que pondrían cookies o scripts deben seguir desactivados (lista en el README).
+
 ## Cuidado
 
-- `.gitignore` ignora todo (`*`) y solo permite `README.md`, `CLAUDE.md`, `.claude/`, `web/` y `server/`. Un archivo nuevo de raíz necesita su propia regla `!` o no se commiteará.
+- `.gitignore` ignora todo (`*`) y solo permite `README.md`, `CLAUDE.md`, `.claude/`, `web/`, `server/`, `deploy/` y los archivos de Docker. Un archivo nuevo de raíz necesita su propia regla `!` o no se commiteará.
 
 ## Git
 

@@ -1,0 +1,51 @@
+name: followsinsta
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "5m", max-file: "2" }
+
+services:
+  web:
+    build: .
+    image: followsinsta-web:latest
+    restart: unless-stopped
+    # Solo accesible desde esta máquina; el público entra por el túnel de Cloudflare.
+    ports: ["127.0.0.1:${PORT:-8090}:8000"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging: *logging
+
+  # Salida a internet por Cloudflare Tunnel: no hay que abrir puertos en el router.
+  # Se activa con COMPOSE_PROFILES en .env.
+  tunnel:
+    image: cloudflare/cloudflared:2026.12.2
+    profiles: [produccion]
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on:
+      web: { condition: service_healthy }
+    logging: *logging
+
+  # Despliega cada push a la rama. El socket de Docker equivale a ser root en el servidor: por eso
+  # este contenedor no publica puertos ni recibe conexiones, solo consulta GitHub.
+  updater:
+    image: docker:29-cli
+    profiles: [produccion]
+    init: true
+    entrypoint: ["sh", "/stack/deploy/actualizar.sh"]
+    environment:
+      REPO_URL: ${REPO_URL:-https://github.com/mv-mnl/followsInsta.git}
+      BRANCH: ${BRANCH:-main}
+      INTERVAL: ${INTERVAL:-60}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - .:/stack:ro
+    restart: unless-stopped
+    logging: *logging
